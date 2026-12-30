@@ -1,0 +1,12 @@
+{
+  "contract": 1,
+  "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+  "method": "POST",
+  "headers": {
+    "content-type": "application/cloudevents+json",
+    "webhook-id": "01939c2e-7a10-7b3c-9d4e-5f6071829304",
+    "webhook-timestamp": "1799053200",
+    "webhook-signature": "v1,JuKlaseG7Iqwp3khfXPrlGc+iSq/u+mwShDITPJsCrc="
+  },
+  "body": "{\"specversion\":\"1.0\",\"id\":\"01939c2e-7a10-7b3c-9d4e-5f6071829304\",\"source\":\"/cgs/g\",\"type\":\"cgs.creation.made\",\"subject\":\"01939c2e-6f00-7a1b-9c2d-4e5f60718293\",\"time\":\"2027-01-04T09:00:00.000Z\",\"datacontenttype\":\"application/json\",\"causationid\":\"01939c2e-7000-7c2d-8e3f-405162738495\",\"actor\":\"rule/cgs.g.run\",\"contract\":0,\"data\":{\"creation\":\"01939c2e-6f00-7a1b-9c2d-4e5f60718293\",\"version\":\"01939c2e-6f80-7d4e-af50-617283940516\"}}"
+}

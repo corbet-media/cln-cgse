@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vectors",
+  "description": "Known signatures, taken from the Standard Webhooks reference libraries.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "integer",
+      "format": "uint16",
+      "const": 1,
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "vectors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Vector"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "source",
+    "vectors"
+  ],
+  "$defs": {
+    "Encoding": {
+      "type": "string",
+      "enum": [
+        "utf8",
+        "base64"
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "commit",
+        "license"
+      ]
+    },
+    "Vector": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "The body, as text or as base64 (see `encoding`).",
+          "type": "string"
+        },
+        "encoding": {
+          "$ref": "#/$defs/Encoding"
+        },
+        "from": {
+          "description": "The test in the source repository the vector comes from.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "secret": {
+          "description": "A public test secret, `whsec_<base64>`.",
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "timestamp": {
+          "description": "Unix seconds.",
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "from",
+        "secret",
+        "id",
+        "timestamp",
+        "encoding",
+        "body",
+        "signature"
+      ]
+    }
+  }
+}

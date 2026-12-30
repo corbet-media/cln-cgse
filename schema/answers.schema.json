@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Answers",
+  "description": "What `deliver` makes of each answer.",
+  "type": "object",
+  "properties": {
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Answer"
+      },
+      "minItems": 1
+    },
+    "contract": {
+      "type": "integer",
+      "format": "uint16",
+      "const": 1,
+      "maximum": 65535,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "answers"
+  ],
+  "$defs": {
+    "Answer": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "description": "`delivered`, or the refusal code.",
+          "$ref": "#/$defs/Outcome"
+        },
+        "retryAfter": {
+          "description": "The receiver's `Retry-After` header, when it sends one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 599,
+          "minimum": 100
+        },
+        "waitSeconds": {
+          "description": "The wait read from `Retry-After`.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "outcome"
+      ]
+    },
+    "Outcome": {
+      "type": "string",
+      "enum": [
+        "delivered",
+        "not_allowed",
+        "invalid",
+        "not_found",
+        "conflict",
+        "unavailable"
+      ]
+    }
+  }
+}

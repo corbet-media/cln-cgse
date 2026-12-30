@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request",
+  "description": "One delivery as it goes on the wire.",
+  "type": "object",
+  "properties": {
+    "body": {
+      "description": "The body exactly as signed: a CloudEvents event in structured JSON.",
+      "type": "string"
+    },
+    "contract": {
+      "type": "integer",
+      "format": "uint16",
+      "const": 1,
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "headers": {
+      "$ref": "#/$defs/RequestHeaders"
+    },
+    "method": {
+      "type": "string",
+      "const": "POST"
+    },
+    "secret": {
+      "description": "The public test secret the example is signed with.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "secret",
+    "method",
+    "headers",
+    "body"
+  ],
+  "$defs": {
+    "RequestHeaders": {
+      "type": "object",
+      "properties": {
+        "content-type": {
+          "type": "string",
+          "const": "application/cloudevents+json"
+        },
+        "webhook-id": {
+          "type": "string",
+          "pattern": "^[!--/-~]+$"
+        },
+        "webhook-signature": {
+          "type": "string",
+          "pattern": "^v1,[A-Za-z0-9+/]{43}=$"
+        },
+        "webhook-timestamp": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "content-type",
+        "webhook-id",
+        "webhook-timestamp",
+        "webhook-signature"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[package]
+name = "cgse"
+version = "0.1.0"
+edition = "2024"
+description = "Events between generations and other systems: signing, verifying and delivery by Standard Webhooks"
+publish = false
+
+[features]
+# Delivery over HTTP(S). Without it the crate only signs and verifies.
+net = ["dep:ureq", "dep:httpdate", "dep:serde_json"]
+
+[dependencies]
+# The house convention: ids, instants, the CloudEvents envelope, refusals.
+cal = { git = "https://forge.corbet.ch/corbet-cal/cal.git", rev = "d4f184d0223ce34372e82e4928d53f9c91d8157b" }
+base64 = "0.23"
+hmac = "0.13"
+sha2 = "0.11"
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
+httpdate = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+jsonschema = { version = "0.68", default-features = false }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[workspace]
