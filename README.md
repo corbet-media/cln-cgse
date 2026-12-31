@@ -1,6 +1,4 @@
-# cln-cgse
-
-The crate `cgse`.
+# cgse
 
 The events piece of the content generation system (`cgs`): how generations talk to each other and to other systems.
 

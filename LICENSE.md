@@ -2,7 +2,7 @@
 
 Copyright 2026 Julian Y. Richard Corbet.
 
-cgse is licensed under **LGPL-3.0-only WITH LGPL-3.0-linking-exception**.
+cln-cgse is licensed under **LGPL-3.0-only WITH LGPL-3.0-linking-exception**.
 The complete [LGPL version 3](LICENSES/LGPL-3.0-only.txt) incorporates
 [GPL version 3](https://www.gnu.org/licenses/gpl-3.0.txt); the
 [linking exception](LICENSES/LGPL-3.0-linking-exception.txt) waives the
